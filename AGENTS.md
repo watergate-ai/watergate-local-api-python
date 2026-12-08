@@ -776,6 +776,7 @@ Every model must test:
 - **Release tooling**: Version is derived from the **git tag** via `setuptools-scm` (no `version.txt`). To release, push a version tag (`YYYY.N.P`, optional `v` prefix) from `main`; `.github/workflows/release.yml` runs tests, builds in isolation, publishes to PyPI via **OIDC Trusted Publishing** (no API token; `pypi` environment approval) and creates the GitHub Release. See `RELEASING.md` and "Release process" below.
 - **Unreleased**: Non-idempotent mutations (`async_reboot`/`async_send_command`, `async_change_network`) are no longer blindly retried; on a lost response they raise the new `WatergateIndeterminateError` (subclass of `WatergateApiException`) instead of resending. Addresses the at-least-once ambiguity (issue #3).
 - **Unreleased (typing)**: Ship `py.typed`; whole package passes `mypy --strict`; added `__all__` re-exports, `models/_util.field`, mypy CI step. No runtime or public-signature change. Fixed doc drift: legacy PATCH `/auto-shut-off` clearly marked, retry delay is fixed (not exponential), spec-version caveat added.
+- **Unreleased (packaging)**: Exclude the `tests` package from wheels without changing runtime code or the `py.typed` marker.
 - *(Add entries for each significant update)*
 
 ---

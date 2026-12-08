@@ -13,7 +13,7 @@ setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/watergate-ai/watergate-local-api-python",
-    packages=find_packages(),
+    packages=find_packages(exclude=("tests", "tests.*")),
     package_data={"watergate_local_api": ["py.typed"]},
     install_requires=["aiohttp"],
     classifiers=[
