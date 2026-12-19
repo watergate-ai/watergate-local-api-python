@@ -4,5 +4,5 @@ pytest-asyncio==1.5.0
 aioresponses==0.7.9
 mypy==2.4.1
 # Transitive pins: OSV resolves these to old minimums otherwise (idna via aiohttp/yarl, pygments via pytest).
-idna==3.20
+idna==3.21
 pygments==2.21.0
